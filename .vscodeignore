@@ -1,0 +1,12 @@
+.vscode/**
+.kilo/**
+src/**
+scripts/**
+.github/**
+.devcontainer/**
+node_modules/**
+esbuild.js
+tsconfig.json
+eslint.config.mjs
+.gitignore
+**/*.map

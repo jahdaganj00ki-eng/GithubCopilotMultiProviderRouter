@@ -1,0 +1,100 @@
+{
+  "name": "copilot-multi-provider-router",
+  "displayName": "Copilot Multi-Provider Router",
+  "description": "Route GitHub Copilot Chat to Kilo Gateway, OpenRouter, NVIDIA NIM and any OpenAI-compatible endpoint with multi-account failover.",
+  "version": "0.0.1",
+  "publisher": "your-publisher",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/GithubCopilotMultiProviderRouter.git"
+  },
+  "engines": {
+    "vscode": "^1.104.0"
+  },
+  "categories": [
+    "AI",
+    "Chat"
+  ],
+  "keywords": [
+    "copilot",
+    "openrouter",
+    "nvidia",
+    "nim",
+    "kilo",
+    "openai-compatible",
+    "byok"
+  ],
+  "browser": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "enabledApiProposals": [
+    "chatProvider"
+  ],
+  "contributes": {
+    "languageModelChatProviders": [
+      {
+        "vendor": "multiprovider",
+        "displayName": "Multi-Provider Router",
+        "managementCommand": "multiprovider.manage"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "multiprovider",
+          "title": "Multi-Provider Router",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "multiprovider": [
+        {
+          "type": "webview",
+          "id": "multiprovider.sidebar",
+          "name": "Router"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "multiprovider.manage",
+        "title": "Multi-Provider Router: Manage"
+      },
+      {
+        "command": "multiprovider.refreshModels",
+        "title": "Multi-Provider Router: Refresh Models"
+      },
+      {
+        "command": "multiprovider.addAccount",
+        "title": "Multi-Provider Router: Add Account"
+      },
+      {
+        "command": "multiprovider.setMode",
+        "title": "Multi-Provider Router: Set Selection Mode"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode-dts": "vscode-dts dev",
+    "build": "node esbuild.js",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "check": "npm run lint && npm run typecheck && npm test",
+    "package": "vsce package --allow-proposed-apis chatProvider"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.104.0",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.24.2",
+    "eslint": "^9.17.0",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0",
+    "vitest": "^2.1.8"
+  }
+}

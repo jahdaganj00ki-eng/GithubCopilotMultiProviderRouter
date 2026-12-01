@@ -1,0 +1,105 @@
+:root {
+  --gap: 8px;
+}
+
+body {
+  margin: 0;
+  padding: 8px;
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+  color: var(--vscode-foreground);
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap);
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 1.1em;
+}
+
+.card {
+  border: 1px solid var(--vscode-panel-border, #8884);
+  border-radius: 6px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card-title {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.row.account {
+  justify-content: space-between;
+}
+
+.row.add .input {
+  flex: 1 1 30%;
+}
+
+.label {
+  flex: 1 1 auto;
+}
+
+.muted {
+  opacity: 0.6;
+  font-size: 0.9em;
+}
+
+.input {
+  flex: 1 1 auto;
+  min-width: 60px;
+  padding: 3px 6px;
+  color: var(--vscode-input-foreground);
+  background: var(--vscode-input-background);
+  border: 1px solid var(--vscode-input-border, #8886);
+  border-radius: 4px;
+}
+
+button {
+  padding: 3px 8px;
+  color: var(--vscode-button-secondaryForeground, var(--vscode-foreground));
+  background: var(--vscode-button-secondaryBackground, #8883);
+  border: 1px solid var(--vscode-button-border, #8886);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button.primary {
+  color: var(--vscode-button-foreground);
+  background: var(--vscode-button-background);
+  border-color: var(--vscode-button-background);
+}
+
+button.danger {
+  border-color: var(--vscode-errorForeground, #c00);
+  color: var(--vscode-errorForeground, #c00);
+}
+
+.error {
+  color: var(--vscode-errorForeground);
+  border: 1px solid var(--vscode-errorForeground, #c00);
+  border-radius: 4px;
+  padding: 6px;
+}

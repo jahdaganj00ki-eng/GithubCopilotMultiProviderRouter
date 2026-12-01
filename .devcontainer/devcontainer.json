@@ -1,0 +1,5 @@
+{
+  "name": "Copilot Multi-Provider Router",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "postCreateCommand": "bash scripts/install-latest-vsix.sh"
+}
