@@ -59,8 +59,7 @@ Failover happens **only before the first streamed token** and never on `400`/can
 ## CI / build
 
 `.github/workflows/ci.yml` runs `npm ci → lint → typecheck → test → esbuild →
-vsce package --allow-proposed-apis chatProvider`, uploads the VSIX artifact, and
-publishes it to a GitHub Release on `v*` tags.
+vsce package`, uploads the VSIX artifact, and publishes it to a GitHub Release on `v*` tags.
 
 ## Architecture
 
